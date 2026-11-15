@@ -1,0 +1,6 @@
+target/
+.DS_Store
+.idea/
+*.iml
+Запуск.txt
+Домашнее задание.txt
