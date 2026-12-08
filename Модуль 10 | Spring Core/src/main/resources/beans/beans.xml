@@ -1,0 +1,23 @@
+<beans xmlns="http://www.springframework.org/schema/beans"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xmlns:context="http://www.springframework.org/schema/context"
+       xsi:schemaLocation="http://www.springframework.org/schema/beans https://www.springframework.org/schema/beans/spring-beans.xsd
+                           http://www.springframework.org/schema/context https://www.springframework.org/schema/context/spring-context.xsd">
+    <context:property-placeholder location="classpath:beans/app.properties"/>
+    <bean id="beanA" class="homework.beans.BeanA">
+        <property name="message" value="${message}"/>
+    </bean>
+    <bean id="beanB" class="homework.beans.BeanB">
+        <constructor-arg ref="beanA"/>
+    </bean>
+    <bean id="beanC" class="homework.beans.BeanC" scope="singleton">
+        <property name="saved" ref="beanD"/>
+        <lookup-method name="fresh" bean="beanD"/>
+    </bean>
+    <bean id="beanD" class="homework.beans.BeanD" scope="prototype"/>
+    <bean id="beanE" class="homework.beans.BeanE">
+        <replaced-method name="message" replacer="replacement"/>
+    </bean>
+    <bean id="replacement" class="homework.beans.Replacement"/>
+    <bean id="beanF" class="homework.beans.BeanF" init-method="init" destroy-method="destroy"/>
+</beans>
